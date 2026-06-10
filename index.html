@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ORRERY — Solar System Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unica+One&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffb347'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='5' fill='none' stroke='%23fc3d21' stroke-width='1.5' transform='rotate(-20 16 16)'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <!-- HTML label layer (projected over 3D scene) -->
+    <div id="labels"></div>
+
+    <!-- Boot / loading screen -->
+    <div id="boot">
+      <div class="boot-inner">
+        <div class="boot-mark">ORRERY</div>
+        <div class="boot-sub">SOL SYSTEM // INTERACTIVE MODEL</div>
+        <div class="boot-bar"><div id="boot-fill"></div></div>
+        <div class="boot-line" id="boot-status">GENERATING SURFACES…</div>
+      </div>
+    </div>
+
+    <!-- Top-left identity + telemetry -->
+    <header id="masthead">
+      <div class="mast-title">ORRERY<span class="blink">_</span></div>
+      <div class="mast-sub">SOL SYSTEM // INTERACTIVE MODEL</div>
+      <div class="telemetry">
+        <div class="tele-row"><span class="tele-k">MISSION CLOCK</span><span class="tele-v" id="sim-date">—</span></div>
+        <div class="tele-row"><span class="tele-k">TIME WARP</span><span class="tele-v" id="sim-speed">—</span></div>
+        <div class="tele-row"><span class="tele-k">TRACKING</span><span class="tele-v" id="tracking">FREE CAMERA</span></div>
+      </div>
+    </header>
+
+    <!-- Left: body navigator -->
+    <nav id="navigator">
+      <div class="panel-head">
+        <span>NAVIGATOR</span>
+        <button class="panel-toggle" id="nav-collapse" aria-label="collapse">−</button>
+      </div>
+      <div class="panel-body" id="nav-list"></div>
+    </nav>
+
+    <!-- Right: selected body dossier -->
+    <aside id="dossier" class="hidden">
+      <div class="panel-head">
+        <span id="dossier-type">OBJECT</span>
+        <button class="panel-toggle" id="dossier-close" aria-label="close">×</button>
+      </div>
+      <div class="panel-body">
+        <h2 id="dossier-name">—</h2>
+        <p id="dossier-blurb"></p>
+        <div class="dossier-live">
+          <div class="live-row"><span>DIST FROM SUN</span><strong id="live-sun">—</strong></div>
+          <div class="live-row"><span>DIST FROM EARTH</span><strong id="live-earth">—</strong></div>
+        </div>
+        <table id="dossier-facts"></table>
+        <div class="dossier-moons hidden" id="dossier-moons-wrap">
+          <div class="moons-head">NATURAL SATELLITES ON MODEL</div>
+          <div id="dossier-moons"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom-center: time controls -->
+    <footer id="timedeck">
+      <button class="td-btn" id="t-slower" title="slower">◀◀</button>
+      <button class="td-btn td-wide" id="t-pause" title="pause / play">❚❚</button>
+      <button class="td-btn" id="t-faster" title="faster">▶▶</button>
+      <div class="td-sep"></div>
+      <button class="td-btn td-text" id="t-now" title="jump to real time">NOW</button>
+      <div class="td-sep"></div>
+      <button class="td-btn td-text" id="t-tour" title="grand tour">GRAND TOUR</button>
+      <div class="td-sep"></div>
+      <label class="td-check"><input type="checkbox" id="opt-orbits" checked /><span>ORBITS</span></label>
+      <label class="td-check"><input type="checkbox" id="opt-labels" checked /><span>LABELS</span></label>
+    </footer>
+
+    <!-- Bottom-right: NASA NEO live feed -->
+    <section id="neo-panel">
+      <div class="panel-head">
+        <span>NEAR-EARTH OBJECTS <em id="neo-date"></em></span>
+        <span class="neo-src">NASA NeoWs<i class="live-dot" id="neo-dot"></i></span>
+      </div>
+      <div class="panel-body" id="neo-list">
+        <div class="neo-loading">QUERYING api.nasa.gov…</div>
+      </div>
+    </section>
+
+    <div id="hint">CLICK A BODY TO TRACK · DRAG TO ORBIT · SCROLL TO ZOOM · ESC TO RELEASE</div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
